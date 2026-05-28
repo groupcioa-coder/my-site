@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Zarafshon Mall — Vakansiyalar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --bg2: #ede6d8;
+  --card: #faf6ef;
+  --card2: #f2ead9;
+  --border: rgba(120,90,50,0.12);
+  --border2: rgba(120,90,50,0.22);
+  --text: #2c1f0e;
+  --text2: #6b5740;
+  --text3: #9c7e60;
+  --accent1: #8b4513;
+  --accent2: #b5651d;
+  --accent3: #6b3a2a;
+  --gold: #c9902a;
+  --gold-light: #e8c87a;
+  --green: #4a6741;
+  --green-light: #d4e8d0;
+  --red: #8b2020;
+  --red-light: #f0d8d8;
+  --r: 12px;
+  --rl: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* HERO */
+.hero {
+  background: var(--card);
+  border-bottom: 1px solid var(--border2);
+  padding: 36px 20px 28px;
+}
+.zm-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.zm-dot { width:7px;height:7px;border-radius:50%;background:var(--gold); }
+.hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(26px, 7vw, 34px);
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent2);
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+
+/* TAG */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tag-brown { background: rgba(139,69,19,0.1); color: var(--accent1); border: 1px solid rgba(139,69,19,0.2); }
+.tag-gold  { background: rgba(201,144,42,0.12); color: var(--gold); border: 1px solid rgba(201,144,42,0.25); }
+.tag-green { background: var(--green-light); color: var(--green); border: 1px solid rgba(74,103,65,0.25); }
+.tag-red   { background: var(--red-light); color: var(--red); border: 1px solid rgba(139,32,32,0.2); }
+
+/* SECTION WRAP */
+.section { padding: 24px 20px 0; }
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border2);
+}
+
+/* VACANCY CARD */
+.vcard {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--rl);
+  overflow: hidden;
+  margin: 0 20px 20px;
+}
+.vcard-head {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.vcard-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.vcard-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--text);
+  flex: 1;
+}
+.salary {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.s-gold { background: rgba(201,144,42,0.12); color: var(--gold); border: 1px solid rgba(201,144,42,0.3); }
+.s-brown { background: rgba(139,69,19,0.1); color: var(--accent1); border: 1px solid rgba(139,69,19,0.25); }
+.vcard-meta { font-size: 13px; color: var(--text3); }
+
+/* ACCORDION */
+.acc {
+  border-top: 1px solid var(--border);
+}
+.acc-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+.acc-btn:active { background: var(--bg2); }
+.acc-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.acc-icon {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.i-brown { background: rgba(139,69,19,0.1); color: var(--accent1); }
+.i-green { background: var(--green-light); color: var(--green); }
+.i-red   { background: var(--red-light); color: var(--red); }
+.i-gold  { background: rgba(201,144,42,0.12); color: var(--gold); }
+.chevron {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: var(--text3);
+  flex-shrink: 0;
+  transition: transform 0.25s;
+}
+.acc-btn.open .chevron { transform: rotate(180deg); }
+
+.acc-body {
+  display: none;
+  padding: 4px 20px 16px;
+  background: var(--card2);
+}
+.acc-body.show { display: block; }
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.row:last-child { border-bottom: none; }
+.rdot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.d-brown { background: var(--accent2); }
+.d-gold  { background: var(--gold); }
+.d-green { background: var(--green); }
+.d-red   { background: var(--red); }
+
+/* BENEFITS */
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.bcard {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  line-height: 1.4;
+}
+
+/* FOOTER */
+.footer {
+  margin: 8px 20px 48px;
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: var(--rl);
+  padding: 24px 20px;
+  text-align: center;
+}
+.footer-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.footer-sub { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.footer-line {
+  height: 1px;
+  background: var(--border2);
+  margin: 16px 0;
+}
+.footer-zm {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+/* DIVIDER */
+.gap { height: 8px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="zm-label"><span class="zm-dot"></span>Zarafshon Mall · 2026</div>
+  <h1 class="hero-title">Ish o'rni —<br><em>kelajak loyihasi</em></h1>
+  <p class="hero-sub">Sentyabr 2026-yilda ochadigan 4 qavatli zamonaviy savdo va ko'ngilochar markaz. 2 ta ochiq vakansiya.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Vakansiya 1</div>
+</div>
+
+<div class="vcard">
+  <div class="vcard-head">
+    <div class="vcard-top">
+      <div class="vcard-title">Savdo markazi boshqaruvchisi</div>
+      <div class="salary s-gold">10–15M</div>
+    </div>
+    <div class="vcard-meta">Управляющий ТРЦ · 3+ yil tajriba · 20+ kishi jamoa</div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-brown">✦</span>Vazifalar</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="row"><div class="rdot d-brown"></div>Qurilish jarayonini kunlik nazorat qilish</div>
+      <div class="row"><div class="rdot d-brown"></div>Ijarachilarning do'kon tayyorgarligini kuzatish va koordinatsiya</div>
+      <div class="row"><div class="rdot d-brown"></div>Hujjatlar bilan ishlash</div>
+      <div class="row"><div class="rdot d-brown"></div>Jamoani tashkil etish va boshqarish</div>
+      <div class="row"><div class="rdot d-brown"></div>Hisobotlar tuzish va nazorat qilish</div>
+      <div class="row"><div class="rdot d-brown"></div>Ochilishga to'liq tayyorgarlikni ta'minlash</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-gold">✦</span>Talablar</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="row"><div class="rdot d-gold"></div>Yirik ob'ekt, mehmonxona yoki supermarketda kamida 3 yil menejer</div>
+      <div class="row"><div class="rdot d-gold"></div>20+ kishilik jamoani boshqargan tajribasi</div>
+      <div class="row"><div class="rdot d-gold"></div>Prorab yoki qurilish brigadasi bilan ishlash tajribasi</div>
+      <div class="row"><div class="rdot d-gold"></div>Qurilish chizmasini o'qiy oladi — o'lcham, loyiha, muhandislik</div>
+      <div class="row"><div class="rdot d-gold"></div>Excel: filter, SUMIF, pivot table darajasida</div>
+      <div class="row"><div class="rdot d-gold"></div>Bir vaqtda 3–5 parallel vazifani boshqarish</div>
+      <div class="row"><div class="rdot d-gold"></div>Davlat organlari bilan ishlash — hujjat, akt, ruxsatnoma</div>
+      <div class="row"><div class="rdot d-gold"></div>Haftalik yozma hisobot tayyorlab rahbariyatga taqdim etadi</div>
+      <div class="row"><div class="rdot d-gold"></div>AI va texnologik yechimlardan foydalana oladi</div>
+      <div class="row"><div class="rdot d-gold"></div>Oliy ma'lumot · Rus tilida hujjat ishlash</div>
+      <div class="row"><div class="rdot d-gold"></div>Zarafshonda yashashi yoki ko'chib kelishga tayyor</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-red">✕</span>Mos emas — agar</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="row"><div class="rdot d-red"></div>Faqat ofisda o'tirmoqchi bo'lsangiz</div>
+      <div class="row"><div class="rdot d-red"></div>Ob'ekt boshqarish tajribangiz bo'lmasa</div>
+      <div class="row"><div class="rdot d-red"></div>Muammoni rahbarga olib kelish odatingiz bo'lsa</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn open" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-green">★</span>Biz taklif etamiz</span>
+      <span class="chevron" style="transform:rotate(180deg)">▾</span>
+    </button>
+    <div class="acc-body show">
+      <div class="benefits">
+        <div class="bcard">💰 10–15M UZS<br><span style="font-size:12px;color:var(--text3)">Tajribaga qarab</span></div>
+        <div class="bcard">📋 Rasmiy ish joyi<br><span style="font-size:12px;color:var(--text3)">Ijtimoiy kafolat</span></div>
+        <div class="bcard">🚀 Birinchi bo'lish<br><span style="font-size:12px;color:var(--text3)">Zamonaviy loyiha</span></div>
+        <div class="bcard">📈 Karyera o'sishi<br><span style="font-size:12px;color:var(--text3)">Ochilishdan keyin</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Vakansiya 2</div>
+</div>
+
+<div class="vcard">
+  <div class="vcard-head">
+    <div class="vcard-top">
+      <div class="vcard-title">Savdo va ijara menejeri</div>
+      <div class="salary s-brown">5–8M+</div>
+    </div>
+    <div class="vcard-meta">Ayol yoki Erkak · 2+ yil tajriba · Bonus tizimi</div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-brown">✦</span>Vazifalar</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="row"><div class="rdot d-brown"></div>Potentsial ijarachilar bilan muloqot va muzokaralar</div>
+      <div class="row"><div class="rdot d-brown"></div>Ijara shartnomasini imzolashga yetkazish</div>
+      <div class="row"><div class="rdot d-brown"></div>Yangi ijarachilarni mustaqil qidirish va jalb qilish</div>
+      <div class="row"><div class="rdot d-brown"></div>Ijarachilarning do'kon tayyorgarligini kuzatish</div>
+      <div class="row"><div class="rdot d-brown"></div>Rahbariyatga haftalik hisobot</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-gold">✦</span>Talablar</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="row"><div class="rdot d-gold"></div>Bank, sug'urta, ta'lim yoki xizmat sohasida kamida 2 yil</div>
+      <div class="row"><div class="rdot d-gold"></div>Shartnoma tuzish va asosiy shartlarni tushunish tajribasi</div>
+      <div class="row"><div class="rdot d-gold"></div>Telefon va yuzma-yuz muloqotda erkin</div>
+      <div class="row"><div class="rdot d-gold"></div>Rus tilida erkin muloqot</div>
+      <div class="row"><div class="rdot d-gold"></div>Rad javob olganda yangi yo'l qidiradi</div>
+      <div class="row"><div class="rdot d-gold"></div>Kunlik rejasini mustaqil tuzadi, nazoratisiz ishlaydi</div>
+      <div class="row"><div class="rdot d-gold"></div>Excel: narx, maydon, oylik summani hisoblash</div>
+      <div class="row"><div class="rdot d-gold"></div>Bir kunda 5–10 yangi mijoz bilan muloqot qila oladi</div>
+      <div class="row"><div class="rdot d-gold"></div>Yangi soha va mahsulotni tez o'rganadi</div>
+      <div class="row"><div class="rdot d-gold"></div><strong>Zarafshonda yashaydi yoki ko'chib kelishga tayyor — SHART</strong></div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-red">✕</span>Mos emas — agar</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="row"><div class="rdot d-red"></div>Faqat kelgan mijozni kutib o'tirsangiz</div>
+      <div class="row"><div class="rdot d-red"></div>Rad javobdan tez charchasangiz</div>
+      <div class="row"><div class="rdot d-red"></div>Natija emas, jarayon uchun ishlasangiz yoki o'ta kamgap bo'lsangiz</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn open" onclick="tog(this)">
+      <span class="acc-label"><span class="acc-icon i-green">★</span>Biz taklif etamiz</span>
+      <span class="chevron" style="transform:rotate(180deg)">▾</span>
+    </button>
+    <div class="acc-body show">
+      <div class="benefits">
+        <div class="bcard">💰 5–8M UZS<br><span style="font-size:12px;color:var(--text3)">+ shartnomadan bonus</span></div>
+        <div class="bcard">📋 Rasmiy ish joyi<br><span style="font-size:12px;color:var(--text3)">Kafolatlangan</span></div>
+        <div class="bcard">📈 Maosh oshadi<br><span style="font-size:12px;color:var(--text3)">Natijaga qarab</span></div>
+        <div class="bcard">🚀 O'sish imkoni<br><span style="font-size:12px;color:var(--text3)">Yangi loyihada</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gap"></div>
+
+<div class="footer">
+  <div class="footer-title">Qo'shiling!</div>
+  <p class="footer-sub">Zarafshon Mall — sentyabr 2026 da ochiladi.<br>Iqtidorli mutaxassislarni kutamiz.</p>
+  <div class="footer-line"></div>
+  <div class="footer-zm">Zarafshon Mall © 2026</div>
+</div>
+
+<script>
+function tog(btn) {
+  const isOpen = btn.classList.contains('open');
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  body.classList.toggle('show');
+}
+</script>
+</body>
+</html>
